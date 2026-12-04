@@ -29,12 +29,10 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.65; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-h1, h2, h3, p, ul, ol, figure { margin: 0; }
-ul, ol { padding: 0; list-style: none; }
-img { max-width: 100%; height: auto; display: block; }
-a { color: inherit; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-color: rgba(151, 166, 186, 0.32) transparent; scrollbar-width: thin; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.65; overflow-x: hidden; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+::selection { background: rgba(64, 226, 200, 0.28); color: #fff; }
+a { color: inherit; text-underline-offset: 0.2em; }
 code, kbd { font-family: var(--mono); font-size: 0.9em; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
 
@@ -156,9 +154,14 @@ html[data-lang="zh"] .say__title, html[data-lang="zh"] .beat h2, html[data-lang=
 .who small { display: block; font-weight: 400; color: var(--dim); font-size: 11.5px; font-variant-numeric: tabular-nums; margin-top: 4px; }
 .who--me { color: var(--teal); background: rgba(64, 226, 200, 0.13); }
 .who--them { color: #a99bff; background: rgba(150, 128, 255, 0.16); }
+.who--s1 { color: #40e2c8; background: rgba(64, 226, 200, 0.14); }
+.who--s2 { color: #8f8cff; background: rgba(143, 140, 255, 0.16); }
+.tr li { padding: 4px 6px; border-radius: 10px; }
+.tr li.is-excerpt { background: rgba(255, 122, 140, 0.08); box-shadow: inset 2px 0 0 rgba(255, 122, 140, 0.72); }
 .tr p { font-size: 15.5px; line-height: 1.5; }
 .tr q { display: block; quotes: none; color: var(--muted); font-size: 14px; margin-top: 3px; }
 .ask { border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: rgba(255, 255, 255, 0.03); font-size: 15px; }
+.ask__chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: #ffadb8; background: rgba(255, 122, 140, 0.12); border: 1px solid rgba(255, 122, 140, 0.28); border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
 .ask__q { display: inline-block; font-weight: 700; background: rgba(255, 122, 140, 0.16); border-radius: 12px; padding: 6px 14px; }
 .ask__a { margin-top: 12px; line-height: 1.55; }
 .ask__a ol { list-style: decimal; padding-left: 1.3em; margin: 4px 0 10px; }
@@ -284,7 +287,23 @@ html[data-lang="zh"] .say__title, html[data-lang="zh"] .beat h2, html[data-lang=
 .sec { scroll-margin-top: 72px; max-width: 1320px; margin: 0 auto; padding: clamp(72px, 10vw, 150px) var(--gut) 0; }
 .sec__head { max-width: 52rem; }
 .sec__head h2 { font-size: clamp(30px, 4.6vw, 62px); margin-top: 20px; }
-.sec__head > p:last-child { margin-top: 20px; color: var(--muted); font-size: clamp(16px, 1.4vw, 19px); max-width: 38em; }
+.sec__head > p:last-child { margin-top: 20px; color: var(--muted); font-size: clamp(16px, 1.4vw, 19px); max-width: 42em; }
+
+/* 2.2 editorial ledger (no card boxes; hairline separation) */
+.ledger { margin-top: clamp(32px, 4.5vw, 56px); display: grid; border-top: 1px solid var(--line); }
+@media (min-width: 820px) {
+  .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 64px); }
+}
+.ledger__item { padding: clamp(20px, 2.5vw, 28px) 0; border-bottom: 1px solid var(--line); display: grid; gap: 8px; align-content: start; }
+.ledger__tag { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
+.ledger__tag--coral { color: var(--coral); }
+.ledger__tag--violet { color: #b5a7ff; }
+.ledger__tag--amber { color: var(--amber); }
+.ledger__tag--blue { color: var(--blue); }
+.ledger__tag--gold { color: var(--gold); }
+.ledger__item h3 { font-family: var(--display); font-weight: 700; font-size: clamp(19px, 1.8vw, 23px); line-height: 1.3; letter-spacing: -0.015em; }
+.ledger__item p { font-size: 15px; color: var(--muted); line-height: 1.6; max-width: 48ch; }
+.ledger__item code, .fn li code, .card li code { font-size: 0.88em; color: var(--fg); background: rgba(255, 255, 255, 0.07); padding: 1px 6px; border-radius: 6px; }
 
 .fn { --tint: var(--teal); display: grid; gap: 28px; margin-top: clamp(56px, 8vw, 120px); align-items: center; }
 .fn--violet { --tint: var(--violet); } .fn--amber { --tint: var(--amber); } .fn--coral { --tint: var(--coral); }

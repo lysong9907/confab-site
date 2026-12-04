@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Confab · Just say it.</title>
-<meta name="description" content="Confab：你开口说，它来写。听写、翻译、随手记和会议，一个 Mac 应用。You talk, it writes: dictation, translation, quick notes and meetings in one Mac app.">
+<meta name="description" content="Confab 2.2：你开口说，它来写。macOS 原生听写、翻译、随手记、本地声纹分离会议记录与多模态 Copilot。You talk, it writes: dictation, translation, quick notes, diarized meetings and multimodal Copilot in one Mac app.">
 <meta name="theme-color" content="#0a1119">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <script>
@@ -43,6 +43,7 @@
       <span class="brand__word">Confab</span>
     </a>
     <nav class="site-nav" aria-label="页面导航 / Page">
+      <a href="#upgrades"><span class="zh" lang="zh-CN">2.2 新特性</span><span class="en" lang="en">What's new</span></a>
       <a href="#functions"><span class="zh" lang="zh-CN">功能</span><span class="en" lang="en">Functions</span></a>
       <a href="#edition"><span class="zh" lang="zh-CN">个人版</span><span class="en" lang="en">Personal Edition</span></a>
       <a href="#roadmap"><span class="zh" lang="zh-CN">路线</span><span class="en" lang="en">Roadmap</span></a>
@@ -62,9 +63,9 @@
 
     <section class="scene scene--hero" id="s-hero" data-at="0,0,.05,.062" data-ch="0">
       <div class="hero">
-        <p class="kicker"><span class="kicker__dot"></span>Confab 2.0 · <span class="zh" lang="zh-CN">个人版</span><span class="en" lang="en">Personal Edition</span></p>
+        <p class="kicker"><span class="kicker__dot"></span>Confab 2.2 · <span class="zh" lang="zh-CN">个人版</span><span class="en" lang="en">Personal Edition</span></p>
         <h1 class="hero__title">Just say it.</h1>
-        <p class="hero__sub"><span class="zh" lang="zh-CN">你开口说，它来写。听写、翻译、随手记和会议，都在一个 Mac 应用里。</span><span class="en" lang="en">You talk, it writes. Dictation, translation, quick notes and meetings in one Mac app.</span></p>
+        <p class="hero__sub"><span class="zh" lang="zh-CN">你开口说，它来写。听写、翻译、随手记、本地声纹分离会议与多模态会议助手，都在一个原生 Mac 应用里。</span><span class="en" lang="en">You talk, it writes. Dictation, translation, quick notes, voiceprint-diarized meetings and a multimodal Copilot in one native Mac app.</span></p>
         <img class="static-only hero__icon" src="assets/img/icon.png" width="128" height="128" alt="Confab 应用图标 / app icon">
       </div>
       <div class="wavebox wavebox--hero" data-wave aria-hidden="true"></div>
@@ -158,12 +159,12 @@
       <div class="say">
         <p class="chapter"><b>03</b><span class="zh" lang="zh-CN">会</span><span class="en" lang="en">Meet</span></p>
         <h2 class="say__title"><span class="zh" lang="zh-CN">一个人说，是输入。<br>几个人说，是会议。</span><span class="en" lang="en">One voice is input. Several voices are a meeting.</span></h2>
-        <p class="say__body"><span class="zh" lang="zh-CN">麦克风里的是“我”，电脑里传出来的是“对方”。Confab 一句一句记下来，需要的话同时翻译。</span><span class="en" lang="en">The microphone is “Me”. What the computer plays is “Them”. Confab writes it down sentence by sentence, with live translation if you want it.</span></p>
+        <p class="say__body"><span class="zh" lang="zh-CN">麦克风收你或会议室的声音，系统音收电脑传出的远端发言；本机声纹模型自动分出是谁在说，Confab 逐句记下来并按上下文实时翻译。</span><span class="en" lang="en">Microphone captures your voice or the room; system audio captures remote callers. An on-device voiceprint model separates speakers automatically, while Confab transcribes and translates with context.</span></p>
       </div>
       <div class="lanes" aria-hidden="true">
-        <span class="lanes__tag lanes__tag--me"><span class="zh" lang="zh-CN">我</span><span class="en" lang="en">Me</span></span>
+        <span class="lanes__tag lanes__tag--me"><span class="zh" lang="zh-CN">麦克风</span><span class="en" lang="en">Mic</span></span>
         <div class="wavebox wavebox--lanes" data-wave data-lanes></div>
-        <span class="lanes__tag lanes__tag--them"><span class="zh" lang="zh-CN">对方</span><span class="en" lang="en">Them</span></span>
+        <span class="lanes__tag lanes__tag--them"><span class="zh" lang="zh-CN">系统音</span><span class="en" lang="en">System</span></span>
       </div>
     </section>
 
@@ -173,12 +174,12 @@
           <p class="chapter"><b>03</b><span class="zh" lang="zh-CN">会</span><span class="en" lang="en">Meet</span></p>
           <div class="beats">
             <div class="beat" data-b="0">
-              <h2><span class="zh" lang="zh-CN">会还在开，<br>记录已经在写。</span><span class="en" lang="en">The meeting is still running. The transcript is already there.</span></h2>
-              <p><span class="zh" lang="zh-CN">“我”和“对方”分开标注，每句话带时间，下面可以跟一行译文。完整录音可以留在本机。</span><span class="en" lang="en">“Me” and “Them” are labelled apart, each sentence has its time, and a translation can follow underneath. The full recording can be kept on your computer.</span></p>
+              <h2><span class="zh" lang="zh-CN">会还在开，<br>谁说的、怎么译，已经分好。</span><span class="en" lang="en">While you talk, speakers and context are already clear.</span></h2>
+              <p><span class="zh" lang="zh-CN">本机 Core ML 声纹分离自动区分说话人，点一下标签就能全局改名；可单独指定更快的翻译模型做上下文翻译，按需开启滑窗精校，原始录音也可选择不留盘。</span><span class="en" lang="en">On-device Core ML voiceprints separate speakers—click any badge to rename across the meeting. Assign a dedicated fast model for context-aware translation, toggle live proofreading, and keep raw audio strictly optional.</span></p>
             </div>
             <div class="beat" data-b="1">
-              <h2><span class="zh" lang="zh-CN">会没开完，就可以问。</span><span class="en" lang="en">Ask before the meeting is over.</span></h2>
-              <p><span class="zh" lang="zh-CN">回答只依据会上说过的话，每一条都标出时间。它还知道你事先交代的背景：长期记忆、可复用的场景、这一场的备注。回答问题的模型由你选，任何 OpenAI 兼容的服务都行，包括本机上的。</span><span class="en" lang="en">Answers rest on what was said, each with its time. It also knows the background you gave it: long-term memory, reusable scenes, notes for this one meeting. You choose the model that answers: any OpenAI-compatible service, including a local one.</span></p>
+              <h2><span class="zh" lang="zh-CN">拖一段、丢份文件，<br>让助手顺着线索深挖。</span><span class="en" lang="en">Highlight an excerpt, drop a file, and ask on the spot.</span></h2>
+              <p><span class="zh" lang="zh-CN">鼠标拖选几句即可复制原文/译文，或直接作为引用片段加入右侧 Copilot；支持拖入图片、PDF 和文档、跨会议检索、闲时语音提问与自由拖拽分栏，时间戳默认收起。</span><span class="en" lang="en">Drag across rows to copy original or translation, or pin them as focused quote chips in Copilot. Attach images, PDFs or docs, search past meetings, ask by voice, and drag the split bar freely.</span></p>
             </div>
           </div>
         </div>
@@ -187,26 +188,27 @@
             <div class="meetbar">
               <span class="rec" aria-hidden="true"></span><span class="meetbar__time">00:34</span>
               <span class="anchor anchor--sm" data-anchor><img src="assets/img/mascot-listen.png" width="440" height="440" alt="" loading="lazy"></span>
-              <span class="meetbar__src"><em class="t-me"><span class="zh" lang="zh-CN">我</span><span class="en" lang="en">Me</span></em><i class="lv lv--me"></i></span>
-              <span class="meetbar__src"><em class="t-them"><span class="zh" lang="zh-CN">对方</span><span class="en" lang="en">Them</span></em><i class="lv lv--them"></i></span>
+              <span class="meetbar__src"><em class="t-me"><span class="zh" lang="zh-CN">麦克风</span><span class="en" lang="en">Mic</span></em><i class="lv lv--me"></i></span>
+              <span class="meetbar__src"><em class="t-them"><span class="zh" lang="zh-CN">系统音</span><span class="en" lang="en">System</span></em><i class="lv lv--them"></i></span>
               <span class="meetbar__ask" data-show="3">✦ <span class="zh" lang="zh-CN">提问</span><span class="en" lang="en">Ask</span></span>
             </div>
             <div class="meetcols">
               <ol class="tr">
-                <li data-show="0"><span class="who who--them"><span class="zh" lang="zh-CN">对方</span><span class="en" lang="en">Them</span><small>00:04</small></span><p>Thanks for joining. Shall we start with the pilot timeline?<q lang="zh-CN">感谢参加。我们先从试点的时间表开始好吗？</q></p></li>
-                <li data-show="1"><span class="who who--me"><span class="zh" lang="zh-CN">我</span><span class="en" lang="en">Me</span><small>00:11</small></span><p lang="zh-CN">可以。我们计划两周内把试点环境搭好，先用两百通脱敏录音。<q lang="en">Sure. We plan to have the pilot environment ready within two weeks, starting with two hundred anonymised recordings.</q></p></li>
-                <li data-show="2"><span class="who who--them"><span class="zh" lang="zh-CN">对方</span><span class="en" lang="en">Them</span><small>00:24</small></span><p>That works. Who owns the data transfer on your side?<q lang="zh-CN">可以。你们那边谁负责数据传输？</q></p></li>
+                <li data-show="0" class="is-excerpt"><span class="who who--s1">Ahmed<small>00:04</small></span><p>Thanks for joining. Shall we start with the pilot timeline?<q lang="zh-CN">感谢参加。我们先从试点的时间表开始好吗？</q></p></li>
+                <li data-show="1" class="is-excerpt"><span class="who who--me"><span class="zh" lang="zh-CN">我</span><span class="en" lang="en">Me</span><small>00:11</small></span><p lang="zh-CN">可以。我们计划两周内把试点环境搭好，先用两百通脱敏录音。<q lang="en">Sure. We plan to have the pilot environment ready within two weeks, starting with two hundred anonymised recordings.</q></p></li>
+                <li data-show="2"><span class="who who--s2"><span class="zh" lang="zh-CN">发言人 2</span><span class="en" lang="en">Speaker 2</span><small>00:24</small></span><p>That works. Who owns the data transfer on your side?<q lang="zh-CN">可以。你们那边谁负责数据传输？</q></p></li>
               </ol>
               <div class="ask" data-show="3">
-                <p class="ask__q" data-show="3"><span class="zh" lang="zh-CN">目前定了什么？</span><span class="en" lang="en">What has been decided?</span></p>
+                <p class="ask__chip" data-show="3"><span>❝</span> <span class="zh" lang="zh-CN">摘录 [00:04–00:11] · 2 句</span><span class="en" lang="en">Excerpt [00:04–00:11] · 2 lines</span></p>
+                <p class="ask__q" data-show="3"><span class="zh" lang="zh-CN">这段里定了什么？</span><span class="en" lang="en">What was decided here?</span></p>
                 <div class="ask__a" data-show="4">
-                  <p><span class="zh" lang="zh-CN">到现在两件事：</span><span class="en" lang="en">Two things so far:</span></p>
-                  <ol><li><span class="zh" lang="zh-CN">试点环境两周内搭好 <b>[00:11]</b></span><span class="en" lang="en">The pilot environment will be ready within two weeks <b>[00:11]</b></span></li><li><span class="zh" lang="zh-CN">先用两百通脱敏录音 <b>[00:11]</b></span><span class="en" lang="en">It starts with 200 anonymised recordings <b>[00:11]</b></span></li></ol>
-                  <p data-show="5"><span class="zh" lang="zh-CN">数据传输由谁负责，还没定 <b>[00:24]</b>。</span><span class="en" lang="en">Who owns the data transfer is still open <b>[00:24]</b>.</span></p>
+                  <p><span class="zh" lang="zh-CN">目前确定了两件事：</span><span class="en" lang="en">Two things so far:</span></p>
+                  <ol><li><span class="zh" lang="zh-CN">试点环境两周内搭好</span><span class="en" lang="en">The pilot environment will be ready within two weeks</span></li><li><span class="zh" lang="zh-CN">先用两百通脱敏录音启动</span><span class="en" lang="en">It starts with 200 anonymised recordings</span></li></ol>
+                  <p data-show="5"><span class="zh" lang="zh-CN">数据传输由谁负责，还需要对方确认。</span><span class="en" lang="en">Who owns the data transfer is still open.</span></p>
                 </div>
               </div>
             </div>
-            <figcaption><span class="zh" lang="zh-CN">示意。内容与应用自带的演示数据一致。</span><span class="en" lang="en">Illustration. Same content as the app's built-in demo data.</span></figcaption>
+            <figcaption><span class="zh" lang="zh-CN">示意。声纹分离、摘录引用与 Copilot 对话布局示意。</span><span class="en" lang="en">Illustration of voiceprint diarization, excerpt selection and Copilot workflow.</span></figcaption>
           </figure>
         </div>
       </div>
@@ -282,10 +284,49 @@
 <!-- ============================================================ the long page -->
 <div class="after" id="after">
 
+<section class="sec" id="upgrades">
+  <header class="sec__head"><p class="chapter"><b>05</b><span class="zh" lang="zh-CN">2.2 升级</span><span class="en" lang="en">What's new in 2.2</span></p>
+    <h2><span class="zh" lang="zh-CN">更准的会议记录，<br>更顺手的上下文协作。</span><span class="en" lang="en">Sharper transcripts.<br>A faster Copilot loop.</span></h2>
+    <p><span class="zh" lang="zh-CN">从 2.0 到 2.2，Confab 补齐了声纹分离、独立翻译模型、上下文校对、多模态助手、转写拖拽划选与录音空间控制，让每天高频使用更少打断。</span><span class="en" lang="zh">From 2.0 to 2.2, Confab adds on-device speaker diarization, a dedicated translation model, context proofreading, a multimodal Copilot agent, transcript drag-selection and optional audio retention.</span></p>
+  </header>
+  <div class="ledger">
+    <div class="ledger__item" data-reveal>
+      <span class="ledger__tag">Core ML · ~7.6 MB</span>
+      <h3><span class="zh" lang="zh-CN">本地声纹说话人分离</span><span class="en" lang="en">On-device speaker diarization</span></h3>
+      <p><span class="zh" lang="zh-CN">基于 Core ML WeSpeaker v2（按需下载至本机），支持会中实时聚类与会后离线精修。点击任意彩色徽标即可全局改名，并同步到复制全文、Copilot 与 agent 工作区。</span><span class="en" lang="en">Powered by Core ML WeSpeaker v2 (downloaded on demand). Runs live per sentence and refines globally after the meeting; click any speaker badge to rename everywhere.</span></p>
+    </div>
+    <div class="ledger__item" data-reveal>
+      <span class="ledger__tag ledger__tag--coral">Copilot · Agent Loop</span>
+      <h3><span class="zh" lang="zh-CN">多模态助手与跨会议检索</span><span class="en" lang="en">Multimodal Copilot agent</span></h3>
+      <p><span class="zh" lang="zh-CN">支持拖入图片、PDF、Word 与代码文件分析，内置检索工具调取历史会议或直接落盘文档到 <code>output/</code>；非会议录制时可语音提问，时间戳默认关闭并可一键切换。</span><span class="en" lang="en">Drop images, PDFs, Word or code files; search across past meetings or save outputs directly to <code>output/</code>; ask by voice when idle; toggle timestamps cleanly.</span></p>
+    </div>
+    <div class="ledger__item" data-reveal>
+      <span class="ledger__tag ledger__tag--amber">Selection · Split View</span>
+      <h3><span class="zh" lang="zh-CN">鼠标拉选摘录与自由拖拽分栏</span><span class="en" lang="en">Drag-selection &amp; resizable split</span></h3>
+      <p><span class="zh" lang="zh-CN">在逐字稿区域按住鼠标跨句拉选，底部浮条可分别复制原文、译文或双语，也能一键作为引用片段送入右侧对话；转写与 Copilot 中间分隔线支持自由拖拽并记住宽度。</span><span class="en" lang="en">Drag across sentences to copy Original, Translation or Both, or pin them into Copilot as quote chips; drag the split divider freely with saved panel width.</span></p>
+    </div>
+    <div class="ledger__item" data-reveal>
+      <span class="ledger__tag ledger__tag--violet">Dual LLM · Proofread</span>
+      <h3><span class="zh" lang="zh-CN">独立翻译模型与上下文精校</span><span class="en" lang="en">Dedicated translation &amp; context polish</span></h3>
+      <p><span class="zh" lang="zh-CN">可单独为会议翻译与文本规整指定轻量高速模型（跟随问答 / 独立模型 / Spark-Audio）；实时翻译带上文语境，会中滑窗校对与会后全文精校均带开关且保留原文可还原。</span><span class="en" lang="en">Route live translation and rewrites to a fast dedicated model separately from Q&amp;A. Context-aware live translation plus opt-in live or post-meeting proofreading with original text restore.</span></p>
+    </div>
+    <div class="ledger__item" data-reveal>
+      <span class="ledger__tag ledger__tag--blue">History · ⌃⌥H / ⌃⌥V</span>
+      <h3><span class="zh" lang="zh-CN">历史记录面板与非阻塞连说</span><span class="en" lang="en">History picker &amp; non-blocking flow</span></h3>
+      <p><span class="zh" lang="zh-CN">上一条听写还在整理时就能直接开始下一句，互不覆盖；<code>⌃⌥V</code> 一键再次粘贴最近结果，<code>⌃⌥H</code> 呼出可搜索的历史记录面板，附加要求改由文本大模型严格执行。</span><span class="en" lang="en">Start your next dictation before the previous one settles—generations never collide. Re-paste with <code>⌃⌥V</code>, search history with <code>⌃⌥H</code>, and run extra rules cleanly via LLM.</span></p>
+    </div>
+    <div class="ledger__item" data-reveal>
+      <span class="ledger__tag ledger__tag--gold">Storage · .mappedIfSafe</span>
+      <h3><span class="zh" lang="zh-CN">原始录音按需留存与空间清理</span><span class="en" lang="en">Optional raw audio &amp; cleanup</span></h3>
+      <p><span class="zh" lang="zh-CN"><code>.wav</code> 原始录音改为默认不保存，在本场会议页与选项页均可随时开关；采用内存映射降低峰值内存，清楚展示每场及总计磁盘占用，支持保留文字仅删音频。</span><span class="en" lang="en">Raw <code>.wav</code> retention defaults to off, toggleable before each meeting. Uses memory-mapped reads, reports per-meeting and total size, and lets you delete audio while keeping transcripts.</span></p>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="functions">
-  <header class="sec__head"><p class="chapter"><b>05</b><span class="zh" lang="zh-CN">功能</span><span class="en" lang="en">What it does</span></p>
-    <h2><span class="zh" lang="zh-CN">四个功能，一个桌面伙伴。</span><span class="en" lang="en">Four functions and a desktop companion.</span></h2>
-    <p><span class="zh" lang="zh-CN">每个功能一个按键：按一下开始，再按一下结束。热词、文本替换、界面语言和外观，四个功能共用。</span><span class="en" lang="en">One key per function: tap to start, tap again to stop. Hotwords, text replacements, interface language and appearance are shared by all four.</span></p>
+  <header class="sec__head"><p class="chapter"><b>06</b><span class="zh" lang="zh-CN">功能</span><span class="en" lang="en">What it does</span></p>
+    <h2><span class="zh" lang="zh-CN">四个核心模式，一套流畅习惯。</span><span class="en" lang="en">Four modes and a desktop companion.</span></h2>
+    <p><span class="zh" lang="zh-CN">每个功能一个按键：按住说完松开，或点按开始与结束。热词、文本替换、历史记录与外观配置跨模式共用。</span><span class="en" lang="en">One key per function: hold to talk or tap to toggle. Hotwords, text replacements, history and appearance are shared across all four.</span></p>
   </header>
 
   <article class="fn fn--teal" data-reveal>
@@ -294,14 +335,14 @@
       <h3><span class="zh" lang="zh-CN">听写</span><span class="en" lang="en">Dictation</span></h3>
       <p class="fn__lead"><span class="zh" lang="zh-CN">说完，整理好的文字落在光标处。</span><span class="en" lang="en">Speak; tidied text lands at your cursor.</span></p>
       <ul>
-        <li><span class="zh" lang="zh-CN">三档规整：轻、中、重</span><span class="en" lang="en">Three tidy-up levels: light, medium, heavy</span></li>
-        <li><span class="zh" lang="zh-CN">“只留我最后的意思”：改口的部分不写</span><span class="en" lang="en">“Keep only what I finally meant”: what you took back is left out</span></li>
-        <li><span class="zh" lang="zh-CN">重度规整可以写成 Markdown</span><span class="en" lang="en">Heavy can write Markdown</span></li>
-        <li><span class="zh" lang="zh-CN">停下后大约一秒，文字出现；重度规整再慢两秒左右</span><span class="en" lang="en">Text arrives about a second after you stop; Heavy takes about two seconds more</span></li>
+        <li><span class="zh" lang="zh-CN">三档规整：轻、中、重；重度档支持直接输出 Markdown</span><span class="en" lang="en">Three tidy-up levels (light, medium, heavy), with optional Markdown output</span></li>
+        <li><span class="zh" lang="zh-CN">“只留我最后的意思”：边说边改口时自动删掉收回的部分</span><span class="en" lang="en">“Keep only what I finally meant”: drops self-corrections halfway through</span></li>
+        <li><span class="zh" lang="zh-CN">连续听写不阻塞，附加要求交给文本大模型执行且防译跑偏</span><span class="en" lang="en">Non-blocking back-to-back dictation; extra rules run reliably on the text LLM</span></li>
+        <li><span class="zh" lang="zh-CN"><code>⌃⌥V</code> 再次粘贴上一条，<code>⌃⌥H</code> 呼出历史记录快捷面板</span><span class="en" lang="en">Re-paste last result with <code>⌃⌥V</code> or search history with <code>⌃⌥H</code></span></li>
       </ul>
       <img class="fn__cap" src="assets/img/cap-dictate.webp" width="720" height="160" alt="听写时的录音胶囊 / The recording capsule during dictation" loading="lazy">
     </div>
-    <figure class="fn__shot"><img src="assets/img/shot-dictation.webp" width="1400" height="1004" alt="听写页面截图：三档规整、Markdown 开关和“只留我最后的意思” / Screenshot of the Dictation page: three tidy-up levels, the Markdown switch and “Keep only what I finally meant”" loading="lazy"></figure>
+    <figure class="fn__shot"><img src="assets/img/shot-dictation.webp" width="1400" height="1004" alt="听写页面截图：三档规整、Markdown 开关、“只留我最后的意思”与历史快捷健 / Screenshot of the Dictation page in dark mode" loading="lazy"></figure>
   </article>
 
   <article class="fn fn--violet fn--flip" data-reveal>
@@ -310,9 +351,9 @@
       <h3><span class="zh" lang="zh-CN">翻译</span><span class="en" lang="en">Translate</span></h3>
       <p class="fn__lead"><span class="zh" lang="zh-CN">说完，译文落在光标处。</span><span class="en" lang="en">Speak; the translation lands at your cursor.</span></p>
       <ul>
-        <li><span class="zh" lang="zh-CN">直译、意译，或用你自己的提示词</span><span class="en" lang="en">Literal, natural, or your own prompt</span></li>
-        <li><span class="zh" lang="zh-CN">14 种目标语言</span><span class="en" lang="en">14 target languages</span></li>
-        <li><span class="zh" lang="zh-CN">术语表：产品名、人名、行话的固定译法</span><span class="en" lang="en">Glossary: fixed translations for product names, people and jargon</span></li>
+        <li><span class="zh" lang="zh-CN">直译、意译，或用你自己的提示词定制风格</span><span class="en" lang="en">Literal, natural, or your own prompt</span></li>
+        <li><span class="zh" lang="zh-CN">支持中英自动双向识别，覆盖 14 种目标语言</span><span class="en" lang="en">Auto Chinese ↔ English detection plus 14 target languages</span></li>
+        <li><span class="zh" lang="zh-CN">独立翻译模型槽位，可配快模型与专有术语表保证人名术语准确</span><span class="en" lang="en">Dedicated translation model selector and glossary for names and domain jargon</span></li>
       </ul>
       <img class="fn__cap" src="assets/img/cap-translate.webp" width="720" height="160" alt="翻译时的录音胶囊 / The recording capsule during translation" loading="lazy">
     </div>
@@ -326,7 +367,7 @@
       <p class="fn__lead"><span class="zh" lang="zh-CN">说一句，存成一条笔记或一张清单。</span><span class="en" lang="en">Speak a thought; it is saved as a note or a checklist.</span></p>
       <ul>
         <li><span class="zh" lang="zh-CN">四种格式：原话、整理、待办、自定义</span><span class="en" lang="en">Four formats: verbatim, tidy, to-do, custom</span></li>
-        <li><span class="zh" lang="zh-CN">待办可以勾掉</span><span class="en" lang="en">To-dos can be ticked off</span></li>
+        <li><span class="zh" lang="zh-CN">待办可以勾掉，支持筛选未完成任务</span><span class="en" lang="en">To-dos can be ticked off and filtered by open status</span></li>
         <li><span class="zh" lang="zh-CN">按类型和日期筛选，可搜索，可导出 Markdown</span><span class="en" lang="en">Filter by type and date, search, export as Markdown</span></li>
       </ul>
       <img class="fn__cap" src="assets/img/cap-note.webp" width="720" height="160" alt="随手记时的录音胶囊 / The recording capsule during a quick note" loading="lazy">
@@ -338,17 +379,17 @@
     <div class="fn__text">
       <p class="fn__key"><kbd>⌃ ⌥ M</kbd></p>
       <h3><span class="zh" lang="zh-CN">会议</span><span class="en" lang="en">Meeting</span></h3>
-      <p class="fn__lead"><span class="zh" lang="zh-CN">听完整场会，一句一句写下来。</span><span class="en" lang="en">Listens to the whole meeting and writes it down, sentence by sentence.</span></p>
+      <p class="fn__lead"><span class="zh" lang="zh-CN">听完整场会，分清发言人并连成对话工作区。</span><span class="en" lang="en">Transcribes, diarizes and turns every meeting into an interactive workspace.</span></p>
       <ul>
-        <li><span class="zh" lang="zh-CN">“我”（麦克风）和“对方”（系统声音）分开记录</span><span class="en" lang="en">“Me” (microphone) and “Them” (system audio), recorded apart</span></li>
-        <li><span class="zh" lang="zh-CN">实时翻译，译文跟在原文下面</span><span class="en" lang="en">Live translation under each sentence</span></li>
-        <li><span class="zh" lang="zh-CN">会中、会后都能提问，回答带出处时间</span><span class="en" lang="en">Questions during and after, answered with the time of each source</span></li>
-        <li><span class="zh" lang="zh-CN">三层记忆：长期记忆、场景、单场备注；不点确认，什么都不会被记下</span><span class="en" lang="en">Three layers of memory: long-term, scenes, notes for one meeting; nothing is saved without a click</span></li>
-        <li><span class="zh" lang="zh-CN">每场会议都是一个 agent 工作区</span><span class="en" lang="en">Every meeting is an agent workspace</span></li>
+        <li><span class="zh" lang="zh-CN">麦克风 / 系统音独立收音，叠加本地 Core ML 声纹分离与点击改名</span><span class="en" lang="en">Mic &amp; system audio channels plus on-device Core ML voiceprint diarization and click-to-rename</span></li>
+        <li><span class="zh" lang="zh-CN">上下文实时翻译（支持独立翻译模型），可选会中实时滑窗校对与会后全文精校</span><span class="en" lang="en">Context-aware live translation on a dedicated model, with opt-in live or post-meeting proofreading</span></li>
+        <li><span class="zh" lang="zh-CN">逐字稿支持鼠标跨句拉选复制（原文/译文/双语）或送入对话作为引用上下文</span><span class="en" lang="en">Drag across sentences to copy Original/Translation/Both or pin excerpt chips into Copilot</span></li>
+        <li><span class="zh" lang="zh-CN">多模态 Copilot（支持传图片/PDF/文档、跨会议检索、语音提问与自由拖拽分栏）</span><span class="en" lang="en">Multimodal Copilot (images/PDF/docs, past-meeting search, voice ask, resizable split pane)</span></li>
+        <li><span class="zh" lang="zh-CN"><code>.wav</code> 原始录音按需留存与清理；每场会议一键用 Claude Code / 终端打开</span><span class="en" lang="en">Optional <code>.wav</code> audio retention &amp; cleanup; open any meeting in Claude Code or Terminal</span></li>
       </ul>
     </div>
     <figure class="fn__shot fn__shot--pair">
-      <img src="assets/img/shot-meeting-live.webp" width="1400" height="685" alt="会议进行中的截图：左边是带译文的逐字稿，右边是提问和带时间的回答 / Screenshot of a meeting in progress: transcript with translation on the left, a question and its timed answer on the right" loading="lazy">
+      <img src="assets/img/shot-meeting-live.webp" width="1400" height="1004" alt="会议进行中的截图：声纹分离标签、实时翻译、可拖拽分栏与多模态 Copilot / Screenshot of a live meeting with speaker badges, Mic/System meters, translation and Copilot" loading="lazy">
       <img src="assets/img/shot-meeting-setup.webp" width="1400" height="890" alt="会议设置截图：选择麦克风和系统声音，开启实时翻译 / Screenshot of meeting setup: microphone and system audio, live translation" loading="lazy">
     </figure>
   </article>
@@ -375,46 +416,44 @@
 </section>
 
 <section class="sec" id="edition">
-  <header class="sec__head"><p class="chapter"><b>06</b><span class="zh" lang="zh-CN">个人版</span><span class="en" lang="en">Personal Edition</span></p>
+  <header class="sec__head"><p class="chapter"><b>07</b><span class="zh" lang="zh-CN">个人版</span><span class="en" lang="en">Personal Edition</span></p>
     <h2><span class="zh" lang="zh-CN">现在是个人版。能做什么，不能做什么，说清楚。</span><span class="en" lang="en">This is the Personal Edition. Here is what it does and what it does not.</span></h2>
-    <p><span class="zh" lang="zh-CN">当前版本 2.0.0，给一个人在自己的 Mac 上用。</span><span class="en" lang="en">Current version 2.0.0, made for one person on their own Mac.</span></p>
+    <p><span class="zh" lang="zh-CN">当前版本 2.2.0，给一个人在自己的 Mac 上高频使用。</span><span class="en" lang="en">Current version 2.2.0, crafted for one person on their own Mac.</span></p>
   </header>
   <div class="cols3">
     <div class="card" data-reveal>
       <h3><span class="zh" lang="zh-CN">适合谁</span><span class="en" lang="en">Good for</span></h3>
       <ul class="ticks">
-        <li><span class="zh" lang="zh-CN">每天要写很多字的人：消息、文档、给 AI 的提示</span><span class="en" lang="en">People who write a lot every day: messages, documents, prompts</span></li>
-        <li><span class="zh" lang="zh-CN">在中文和英文之间来回切换的人</span><span class="en" lang="en">People who move between Chinese and English</span></li>
-        <li><span class="zh" lang="zh-CN">线上会议多，想留下逐字稿、随时能问的人</span><span class="en" lang="en">People with many online meetings who want a transcript they can question</span></li>
-        <li><span class="zh" lang="zh-CN">已经在用 Claude Code 这类 agent，想把会后的活交出去的人</span><span class="en" lang="en">People who already use an agent such as Claude Code and want to hand over the after-meeting work</span></li>
+        <li><span class="zh" lang="zh-CN">每天要写很多字的人：消息、文档、给 AI 的提示词</span><span class="en" lang="en">People who write a lot every day: messages, documents, prompts</span></li>
+        <li><span class="zh" lang="zh-CN">在中英文及多语种之间频繁切换、开跨国会议的人</span><span class="en" lang="en">People switching between Chinese, English and multilingual calls</span></li>
+        <li><span class="zh" lang="zh-CN">需要本地声纹分离、随时拉选原文与译文追问的深度会议用户</span><span class="en" lang="en">People who want speaker-diarized transcripts and an interactive Copilot</span></li>
+        <li><span class="zh" lang="zh-CN">已经在用 Claude Code 这类 agent，想把会后产出自动交出去的人</span><span class="en" lang="en">People already using agents like Claude Code for after-meeting work</span></li>
       </ul>
     </div>
     <div class="card" data-reveal>
       <h3><span class="zh" lang="zh-CN">它怎么运行</span><span class="en" lang="en">How it runs</span></h3>
       <ul class="dots">
-        <li><span class="zh" lang="zh-CN">录音、逐字稿、笔记和记忆都存在你的电脑上，可以整体导出成一个 JSON 文件。</span><span class="en" lang="en">Recordings, transcripts, notes and memory are stored on your computer and can be exported as one JSON file.</span></li>
-        <li><span class="zh" lang="zh-CN">语音识别需要联网：声音会发给语音引擎，用的是你自己的服务密钥。</span><span class="en" lang="en">Speech recognition needs the network: audio is sent to the speech engine, using your own service key.</span></li>
-        <li><span class="zh" lang="zh-CN">回答问题的模型由你设置，可以是本机上的模型。</span><span class="en" lang="en">You set the model that answers questions; it can be one running on your machine.</span></li>
-        <li><span class="zh" lang="zh-CN">需要 macOS 13 或更新版本。</span><span class="en" lang="en">Needs macOS 13 or later.</span></li>
+        <li><span class="zh" lang="zh-CN">逐字稿、笔记、记忆与设置存在本机，支持单文件 JSON 导入导出；原始 <code>.wav</code> 默认不保存，按需开启并可随时清理。</span><span class="en" lang="en">Transcripts, notes, memory and settings stay local with portable JSON export/import; raw <code>.wav</code> retention defaults to off and can be cleaned up anytime.</span></li>
+        <li><span class="zh" lang="zh-CN">语音切分（Silero VAD）与声纹聚类（WeSpeaker v2，约 7.6 MB）在 Apple Silicon 上全本地 Core ML 运行。</span><span class="en" lang="en">Speech detection (Silero VAD) and speaker diarization (WeSpeaker v2, ~7.6 MB) run locally on Core ML.</span></li>
+        <li><span class="zh" lang="zh-CN">问答助手与翻译校对模型均可独立指定任何 OpenAI 兼容或本机模型服务。</span><span class="en" lang="en">Both the Q&amp;A Copilot and translation/proofreading can use any OpenAI-compatible or local endpoint independently.</span></li>
+        <li><span class="zh" lang="zh-CN">需要 macOS 13 或更新版本（Apple Silicon）。</span><span class="en" lang="en">Needs macOS 13 or later (Apple Silicon).</span></li>
       </ul>
     </div>
     <div class="card card--not" data-reveal>
       <h3><span class="zh" lang="zh-CN">还做不到</span><span class="en" lang="en">Not yet</span></h3>
       <ul class="crosses">
-        <li><span class="zh" lang="zh-CN">Windows 版（正在做）</span><span class="en" lang="en">A Windows version (in progress)</span></li>
-        <li><span class="zh" lang="zh-CN">账号、云同步、团队共享、管理后台</span><span class="en" lang="en">Accounts, cloud sync, team sharing, an admin console</span></li>
-        <li><span class="zh" lang="zh-CN">“对方”有几个人时，分不出谁是谁</span><span class="en" lang="en">Telling apart the people on the other side</span></li>
-        <li><span class="zh" lang="zh-CN">外放开会时的回声消除，建议戴耳机</span><span class="en" lang="en">Echo cancellation with speakers; headphones are recommended</span></li>
-        <li><span class="zh" lang="zh-CN">跨多场会议或带着文档来回答问题</span><span class="en" lang="en">Answering across several meetings or attached documents</span></li>
-        <li><span class="zh" lang="zh-CN">对存下的录音重新转写；内嵌终端</span><span class="en" lang="en">Re-transcribing a saved recording; an embedded terminal</span></li>
-        <li><span class="zh" lang="zh-CN">公开下载：目前只能从源码构建，仓库未公开</span><span class="en" lang="en">A public download: it is built from source and the repository is private</span></li>
+        <li><span class="zh" lang="zh-CN">Windows 版桌面客户端（开发与适配中）</span><span class="en" lang="en">Windows desktop client (in progress)</span></li>
+        <li><span class="zh" lang="zh-CN">账号体系、多设备云同步、团队共享词库与管理后台</span><span class="en" lang="en">Accounts, cloud sync, shared team workspaces, admin console</span></li>
+        <li><span class="zh" lang="zh-CN">纯外放扬声器环境下的全硬件级回声消除（仍建议戴耳机）</span><span class="en" lang="en">Hardware acoustic echo cancellation on speakers (headphones recommended)</span></li>
+        <li><span class="zh" lang="zh-CN">应用内直接内嵌终端模拟器</span><span class="en" lang="en">An embedded terminal inside the app window</span></li>
+        <li><span class="zh" lang="zh-CN">完全开源仓库与企业分发包</span><span class="en" lang="en">Public open-source repository and signed enterprise MDM packages</span></li>
       </ul>
     </div>
   </div>
 </section>
 
 <section class="sec" id="roadmap">
-  <header class="sec__head"><p class="chapter"><b>07</b><span class="zh" lang="zh-CN">路线</span><span class="en" lang="en">Roadmap</span></p>
+  <header class="sec__head"><p class="chapter"><b>08</b><span class="zh" lang="zh-CN">路线</span><span class="en" lang="en">Roadmap</span></p>
     <h2><span class="zh" lang="zh-CN">从一个人用，到一个组织用。</span><span class="en" lang="en">From one person to an organisation.</span></h2>
     <p><span class="zh" lang="zh-CN">这是先后顺序，不是日期。企业版是计划，还没有开发；每一步做成了，才走下一步。</span><span class="en" lang="en">This is an order, not a calendar. The enterprise edition is a plan and is not built; each step has to work before the next begins.</span></p>
   </header>
@@ -428,7 +467,7 @@
 </section>
 
 <section class="sec sec--contact" id="contact">
-  <header class="sec__head"><p class="chapter"><b>08</b><span class="zh" lang="zh-CN">联系</span><span class="en" lang="en">Contact</span></p>
+  <header class="sec__head"><p class="chapter"><b>09</b><span class="zh" lang="zh-CN">联系</span><span class="en" lang="en">Contact</span></p>
     <h2><span class="zh" lang="zh-CN">想试用，或者想聊聊？</span><span class="en" lang="en">Want to try it, or talk about it?</span></h2>
     <p><span class="zh" lang="zh-CN">Confab 由一位独立开发者制作。仓库目前没有公开，也没有公开的下载；可以在作者的网站上找到作者。</span><span class="en" lang="en">Confab is made by an individual developer. The repository is private and there is no public download; you can reach the author through their website.</span></p>
   </header>
@@ -439,7 +478,7 @@
 </main>
 
 <footer class="site-footer">
-  <p><b>Confab</b> 2.0.0 · <span class="zh" lang="zh-CN">个人版</span><span class="en" lang="en">Personal Edition</span> · Just say it.</p>
+  <p><b>Confab</b> 2.2.0 · <span class="zh" lang="zh-CN">个人版</span><span class="en" lang="en">Personal Edition</span> · Just say it.</p>
   <p><span class="zh" lang="zh-CN">截图由应用用自带的演示数据生成；标注“示意”的画面是为了讲清楚功能而重画的。</span><span class="en" lang="en">Screenshots are rendered by the app from its built-in demo data; pictures marked “Illustration” are redrawn to explain a function.</span></p>
 </footer>
 
